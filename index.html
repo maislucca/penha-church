@@ -19,7 +19,17 @@ body{color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip;min-height:100vh;ba
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #app{padding:0 max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 @media(max-width:899px){#side{left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}#nav .extra{display:none}}
-header .tt{flex:1 1 200px}#marca{order:1;width:60px;height:auto;align-self:flex-start}#topo{order:2}body.porta #marca{content:url(penha-church.png);order:0;width:208px;flex:none;margin-right:100%}body.porta h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.porta header{max-width:440px;margin:auto;padding-top:8vh}@media(max-width:899px){#topo{flex-basis:100%;max-width:none}}@media(min-width:900px){body:not(.porta) #marca{display:none}#side{left:16px;top:16px;bottom:16px;width:104px;border-radius:28px;padding:18px 10px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}#side .logo{display:block;width:78px;height:auto;margin:2px auto 0;flex:none}#nav{flex-direction:column;gap:4px}#nav button{flex:none;min-height:60px}#nav .mais{display:none}#side .fora{display:flex;margin-top:auto;background:none;border:0;color:#b9cdbb;font-size:13px;flex-direction:column;gap:3px}#app{padding:0 32px 48px 152px;max-width:1500px;margin:auto}}
+header .tt{flex:1 1 200px}#marca{order:1;width:60px;height:auto;align-self:flex-start}#topo{order:2}body.porta #marca{content:url(penha-church.png);order:0;width:208px;flex:none;margin-right:100%}body.porta h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.porta header{max-width:440px;margin:auto;padding-top:8vh}@media(max-width:899px){#topo{flex-basis:100%;max-width:none}}#eu{display:none}
+@media(min-width:900px){body:not(.porta) #marca{display:none}
+#side{left:0;top:0;bottom:0;width:236px;padding:30px 0 24px;display:flex;flex-direction:column;overflow-y:auto}
+#side .logo{display:block;width:96px;height:auto;margin:0 auto;flex:none}
+#eu{display:grid;justify-items:center;text-align:center;padding:26px 16px 24px;font-size:14px;color:#a9bfac;flex:none}#eu b{font-size:17px;color:#fff;margin-top:12px;max-width:100%;overflow-wrap:anywhere}#eu .av{width:68px;height:68px;font-size:22px;background:#075F16;color:#fff}
+#nav{flex-direction:column;gap:2px}#nav button{position:relative;flex:none;flex-direction:row;justify-content:flex-start;gap:14px;min-height:50px;padding:0 20px 0 34px;border-radius:0;font-size:16px;font-weight:400}#nav button:hover{color:#fff;background:#ffffff0d}
+#nav button::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:5px;border-radius:0 5px 5px 0;background:#8fc07c;transform:scaleY(0);transition:transform .25s}
+#nav button[aria-current=page]{font-weight:700;background:linear-gradient(90deg,#075F16,#075F1600)}#nav button[aria-current=page]::before{transform:none}
+#nav .mais{display:none}#side .fora{display:flex;margin:auto 34px 0;flex:none;background:#fff;border:0;color:#0b1a10;font-size:16px}
+#app{padding:0 32px 48px 268px;max-width:1600px}}
+@media(min-width:900px) and (max-width:1099px){#side{width:92px}#side .logo{width:66px}#eu{padding:22px 0}#eu .av{width:46px;height:46px;font-size:16px}#eu b,#eu span:last-child{display:none}#nav button{flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:0;font-size:13px}#side .fora{margin:auto 14px 0;padding:0;font-size:0;gap:0}#app{padding-left:116px}}
 body.porta #side{display:none}body.porta #app{padding-left:16px;padding-right:16px}
 header{color:#fff;padding:calc(env(safe-area-inset-top,0px) + 24px) 0 20px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
 h1{font:700 clamp(30px,4.4vw,42px)/1.05 var(--f);letter-spacing:-.035em;margin:0;text-wrap:balance}
@@ -106,7 +116,7 @@ header h1{animation:sobe .6s cubic-bezier(.2,.8,.2,1)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head><body>
-<aside id="side"><img class="logo" src="penha.png" alt="Penha Church"><nav id="nav" aria-label="Seções"></nav><button class="fora" data-a="sair"><svg class="i"><use href="#i-sair"/></svg>Sair</button></aside>
+<aside id="side"><img class="logo" src="penha.png" alt="Penha Church"><div id="eu"></div><nav id="nav" aria-label="Seções"></nav><button class="fora" data-a="sair"><svg class="i"><use href="#i-sair"/></svg>Sair</button></aside>
 <div id="app"><header><img id="marca" src="penha.png" alt="Penha Church"><div class="tt"><h1>Penha Church</h1><p>Uma Igreja Família</p></div><div id="topo" hidden><input id="busca" type="search" placeholder="Buscar pessoa" aria-label="Buscar pessoa"><button id="novo">Cadastrar</button></div></header>
 <main id="v"><p style="color:#fff">Carregando os dados…</p></main></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -220,7 +230,7 @@ let ultima='';
 const TIT={jornada:'Jornada',pessoas:'Pessoas',pedidos:'Oração e gratidão',numeros:'Números por semana',acessos:'Acessos'};
 function cabeca(){const h=new Date().getHours(),sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',nm=ME?.nome.split(' ')[0];let t=tab==='hoje'?`${sd}, ${nm}`:tab==='minha'?`Paz, ${nm}`:tab==='celulas'?(eh('lider')?'Minha célula':'Células'):TIT[tab];const e=$('h1');if(e.textContent!==t){const x=e.cloneNode();x.textContent=t;e.replaceWith(x)}
  $('header p').textContent=(tab==='hoje'?new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}):'Penha Church, Uma Igreja Família')+' · '+PAP[ME.papel]}
-function draw(){if(!ME)return;document.body.classList.remove('porta');const T_=tabs(),nb=T_.length>5?4:5;$('#nav').innerHTML=T_.map(([k,l],i)=>`<button class="${i>=nb?'extra':''}" data-t="${k}" ${tab===k?'aria-current="page"':''}>${ic(k)}${l==='Minha célula'?'Célula':l==='Minha área'?'Eu':l}</button>`).join('')+`<button class="mais" data-a="menu" ${T_.findIndex(x=>x[0]===tab)>=nb?'aria-current="page"':''}>${ic('mais')}Mais</button>`;cabeca();
+function draw(){if(!ME)return;document.body.classList.remove('porta');const T_=tabs(),nb=T_.length>5?4:5;$('#nav').innerHTML=T_.map(([k,l],i)=>`<button class="${i>=nb?'extra':''}" data-t="${k}" ${tab===k?'aria-current="page"':''}>${ic(k)}<span>${l==='Minha célula'?'Célula':l==='Minha área'?'Eu':l}</span></button>`).join('')+`<button class="mais" data-a="menu" ${T_.findIndex(x=>x[0]===tab)>=nb?'aria-current="page"':''}>${ic('mais')}Mais</button>`;cabeca();$('#eu').innerHTML=`<span class="av" aria-hidden="true">${E(ini(ME.nome))}</span><b>${E(ME.nome)}</b><span>${PAP[ME.papel]}</span>`;
  $('#topo').hidden=eh('membro');
  if(erro){$('#v').innerHTML=`<div class="empty"><h2>Não foi possível abrir os dados</h2><p>${E(erro)}</p></div>`;return}
  if(!(ok.p&&ok.c&&ok.r))return;
